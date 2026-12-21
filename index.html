@@ -196,6 +196,18 @@
                       Tết Nguyên Đán <span id="tentet">&nbsp;</span><br/>
                         Design by TrungNguyen
                     </a>
+                    <audio id="nhac" src="nhac.mp3" autoplay loop preload="auto"></audio>
+    <script>
+        const nhac = document.getElementById('nhac');
+        const suKien = ['click', 'touchend', 'keydown'];
+        function phatNhac() {
+            nhac.play().then(() => {
+                suKien.forEach(e => document.removeEventListener(e, phatNhac));
+            }).catch(() => {});
+        }
+        suKien.forEach(e => document.addEventListener(e, phatNhac));
+        phatNhac();
+    </script>
                                     </div>
             </div>
         </body>
